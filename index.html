@@ -213,7 +213,7 @@ section{padding:64px 0}
   <div class="wrap">
     <div class="eyebrow">Paso 1 · Elige</div>
     <h2>Encuentra tu número</h2>
-    <p class="intro">Más de 160 números para El Niño. Busca tu fecha, tu terminación de la suerte o el número que llevas años jugando. Añádelo a tu reserva y nos lo mandas todo junto por WhatsApp.</p>
+    <p class="intro">Los últimos números de Navidad y más de 160 para El Niño. Busca tu fecha, tu terminación de la suerte o el número que llevas años jugando. Añádelo a tu reserva y nos lo mandas todo junto por WhatsApp.</p>
     <div class="controles">
       <div class="tabs" role="tablist"><button data-s="navidad" role="tab">Navidad · 22 dic</button><button class="on" data-s="nino" role="tab">El Niño · 6 ene</button></div>
       <label class="buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="busca" type="search" inputmode="numeric" maxlength="5" placeholder="Busca un número, p. ej. 27" aria-label="Buscar número"></label>
@@ -388,6 +388,10 @@ section{padding:64px 0}
 .caja-o.c .eyebrow{color:var(--verde2)}
 .caja-o.c p{font-weight:500;margin-bottom:18px}
 @media(min-width:860px){.online .grid{grid-template-columns:1.4fr 1fr}.caja-o{padding:42px 40px}}
+.codigo-o{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:16px 0 18px;padding:12px 16px;border:2px dashed #f3d27a;border-radius:14px}
+.codigo-o span{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;opacity:.85}
+.codigo-o b{font-family:Anton,sans-serif;font-size:2rem;letter-spacing:.08em;color:#f3d27a;line-height:1}
+.codigo-o .copiar-cod{margin-left:auto;background:#f3d27a;color:#0d3b2c;border:0;border-radius:999px;padding:8px 16px;font-weight:800;cursor:pointer}
 </style>
 <section class="online" id="online">
   <div class="wrap grid">
@@ -395,9 +399,10 @@ section{padding:64px 0}
       <svg class="palm" fill="#f3d27a"><use href="#palmera"/></svg>
       <div class="eyebrow">Desde casa</div>
       <h2>Juega online con La Palmera</h2>
-      <p>¿No puedes venir? Juega a la Lotería Nacional, Primitiva, Bonoloto, Euromillones o La Quiniela en la web oficial de Loterías y Apuestas del Estado entrando desde nuestro enlace. Tus jugadas quedan vinculadas a nuestra administración.</p>
-      <ul><li>Web oficial y segura de Loterías y Apuestas del Estado.</li><li>Mismos juegos y mismos precios que en el mostrador.</li><li>¿Tu familia vive fuera? Que jueguen desde su casa con nuestro enlace.</li></ul>
-      <a class="btn btn-oro" href="#ENLACE-REFERIDO-PENDIENTE" id="btn-online" rel="noopener">Jugar online con nosotros</a>
+      <p>¿No puedes venir? Juega a la Lotería Nacional, Primitiva, Bonoloto, Euromillones o La Quiniela en la web oficial de Loterías y Apuestas del Estado. Al comprar, elige nuestra administración con nuestro código amigo y tus jugadas quedan vinculadas a La Palmera.</p>
+      <div class="codigo-o"><span>Nuestro código amigo</span><b>32725</b><button type="button" class="copiar-cod">Copiar</button></div>
+      <ul><li>Web oficial y segura de Loterías y Apuestas del Estado.</li><li>Mismos juegos y mismos precios que en el mostrador.</li><li>¿Tu familia vive fuera? Que jueguen desde casa con el código 32725.</li></ul>
+      <a class="btn btn-oro" href="https://www.loteriasyapuestas.es/es" target="_blank" id="btn-online" rel="noopener">Jugar online con nosotros</a>
     </div>
     <div class="caja-o c reveal">
       <div class="eyebrow">Comparte la suerte</div>
@@ -629,7 +634,7 @@ footer .prop{margin-top:14px;opacity:.55;font-size:.76rem}
 {
 /* ======= EDITAR AQUÍ: números a la venta (quedan:false = agotado) ======= */
 const NUMEROS={
-  navidad:[], /* Pendiente del albarán real de Navidad */
+  navidad:[{"n":"05016","b":1},{"n":"06637","b":1},{"n":"07966","b":1},{"n":"08112","b":1},{"n":"09067","b":1},{"n":"14121","b":1},{"n":"21323","b":1},{"n":"22391","b":1},{"n":"23829","b":1},{"n":"26193","b":1},{"n":"42066","b":1},{"n":"43003","b":1},{"n":"46087","b":1},{"n":"49703","b":1},{"n":"53612","b":1},{"n":"55792","b":1},{"n":"56542","b":1},{"n":"67703","b":1},{"n":"69498","b":1},{"n":"70235","b":1},{"n":"71447","b":1},{"n":"73145","b":1},{"n":"73830","b":1},{"n":"74831","b":1},{"n":"77876","b":1},{"n":"79304","b":1},{"n":"84100","b":1},{"n":"87406","b":1},{"n":"88330","b":1},{"n":"89702","b":1},{"n":"92921","b":1},{"n":"97714","b":1}], /* Últimos números de Navidad (WhatsApp 15-dic) */
 
   nino:[{"n":"00137","b":1},{"n":"00195","b":1},{"n":"00267","b":1},{"n":"00325","b":1},{"n":"00395","b":1},{"n":"00397","b":1},{"n":"00525","b":1},{"n":"00687","b":1},{"n":"00781","b":1},{"n":"00805","b":1},{"n":"00827","b":1},{"n":"00935","b":1},{"n":"00957","b":1},{"n":"00968","b":1},{"n":"01367","b":5},{"n":"02036","b":5},{"n":"02482","b":5},{"n":"02620","b":5},{"n":"03178","b":5},{"n":"03615","b":5},{"n":"03752","b":5},{"n":"04085","b":5},{"n":"04758","b":5},{"n":"05189","b":5},{"n":"05358","b":10},{"n":"06403","b":5},{"n":"06753","b":10},{"n":"07107","b":10},{"n":"08112","b":5},{"n":"09865","b":10},{"n":"10331","b":1},{"n":"10959","b":1},{"n":"11135","b":1},{"n":"11402","b":1},{"n":"12866","b":1},{"n":"13122","b":1},{"n":"13699","b":1},{"n":"14045","b":5},{"n":"15610","b":1},{"n":"16232","b":1},{"n":"17841","b":30},{"n":"18132","b":1},{"n":"19656","b":1},{"n":"20249","b":1},{"n":"20671","b":1},{"n":"21323","b":10},{"n":"22446","b":30},{"n":"23829","b":5},{"n":"24128","b":1},{"n":"25760","b":1},{"n":"26061","b":1},{"n":"26268","b":1},{"n":"26647","b":1},{"n":"27239","b":1},{"n":"27751","b":1},{"n":"28675","b":1},{"n":"28766","b":1},{"n":"29980","b":30},{"n":"30020","b":1},{"n":"31005","b":1},{"n":"31800","b":1},{"n":"32012","b":10},{"n":"33391","b":1},{"n":"33607","b":1},{"n":"33975","b":1},{"n":"34329","b":5},{"n":"35133","b":1},{"n":"35887","b":1},{"n":"35931","b":1},{"n":"36243","b":1},{"n":"37164","b":1},{"n":"37183","b":1},{"n":"38134","b":30},{"n":"39546","b":1},{"n":"40003","b":1},{"n":"40010","b":1},{"n":"41380","b":1},{"n":"42261","b":1},{"n":"42849","b":1},{"n":"43883","b":5},{"n":"44491","b":5},{"n":"45279","b":1},{"n":"46354","b":1},{"n":"47524","b":1},{"n":"48119","b":1},{"n":"48539","b":1},{"n":"49264","b":1},{"n":"50379","b":1},{"n":"50883","b":1},{"n":"51065","b":1},{"n":"51890","b":1},{"n":"52673","b":1},{"n":"52785","b":1},{"n":"53703","b":1},{"n":"54004","b":1},{"n":"54557","b":1},{"n":"54777","b":1},{"n":"55061","b":55},{"n":"56688","b":1},{"n":"56990","b":1},{"n":"57936","b":1},{"n":"58652","b":55},{"n":"59683","b":1},{"n":"59706","b":1},{"n":"60806","b":1},{"n":"61999","b":1},{"n":"62559","b":1},{"n":"62862","b":1},{"n":"63553","b":1},{"n":"64265","b":1},{"n":"64606","b":1},{"n":"65553","b":1},{"n":"65574","b":1},{"n":"66522","b":1},{"n":"66637","b":1},{"n":"66757","b":1},{"n":"67549","b":1},{"n":"67954","b":1},{"n":"68645","b":30},{"n":"69366","b":55},{"n":"70235","b":22},{"n":"71394","b":1},{"n":"72171","b":1},{"n":"72828","b":1},{"n":"73090","b":1},{"n":"73962","b":1},{"n":"74507","b":55},{"n":"75699","b":55},{"n":"76818","b":1},{"n":"76841","b":1},{"n":"77676","b":1},{"n":"78336","b":1},{"n":"79304","b":55},{"n":"80017","b":1},{"n":"80290","b":1},{"n":"80398","b":1},{"n":"81607","b":10},{"n":"82803","b":55},{"n":"83379","b":1},{"n":"83822","b":1},{"n":"84418","b":1},{"n":"84732","b":1},{"n":"85178","b":1},{"n":"86230","b":55},{"n":"87220","b":1},{"n":"88484","b":1},{"n":"88961","b":1},{"n":"89082","b":1},{"n":"89509","b":1},{"n":"90109","b":1},{"n":"90507","b":1},{"n":"90624","b":1},{"n":"91028","b":5},{"n":"92207","b":5},{"n":"93498","b":55},{"n":"94809","b":10},{"n":"95838","b":1},{"n":"96735","b":10},{"n":"97489","b":5},{"n":"98482","b":10},{"n":"98894","b":5},{"n":"99618","b":10},{"n":"99623","b":5}] /* Listado real · Sorteo 001 de 2027 (albaranes de abonos fijos y distribución libre). b = billetes recibidos */
 };
@@ -679,7 +684,7 @@ $("items").onclick=e=>{const b=e.target.closest("button");if(e.target.id==="ir-n
 $("c-nombre").addEventListener("input",()=>{$("c-enviar").href=mensaje()});
 
 /* --- Números --- */
-let sorteo="nino",term=null,q="",ver=12;
+let sorteo=(Date.now()<Date.UTC(2026,11,22,13))?"navidad":"nino",term=null,q="",ver=12;
 const DESTACADOS={"93498":"2º premio en 2021"};
 const lista=$("lista"),chips=$("chips");
 function pintaChips(){chips.innerHTML='<p>Terminación</p><button class="todos'+(term===null?' on':'')+'" data-t="">Todas</button>'+[...Array(10).keys()].map(t=>'<button class="'+(term===String(t)?'on':'')+'" data-t="'+t+'">'+t+'</button>').join("")}
@@ -707,6 +712,7 @@ $("busca").addEventListener("input",e=>{q=e.target.value.replace(/\D/g,"").slice
 lista.onclick=e=>{const b=e.target.closest("button");if(!b||b.disabled)return;const t=b.closest(".tick"),o=t.querySelector("output");
   if(b.dataset.m){o.textContent=Math.max(1,Math.min(20,+o.textContent+ +b.dataset.m));return}
   if(b.dataset.n){anade({tipo:"num",s:sorteo,n:b.dataset.n,cant:+o.textContent});b.classList.add("ok");b.textContent="✓ En tu reserva"}};
+document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("on",x.dataset.s===sorteo));
 pinta();
 
 /* --- Packs --- */
@@ -714,7 +720,7 @@ document.querySelectorAll("[data-pack]").forEach(b=>b.onclick=()=>{anade({tipo:"
 
 /* --- Otros juegos --- */
 const JUEGOS=[["LN","#0d3b2c","Lotería Nacional","Sorteos de jueves y sábado"],["€","#1c3a8c","Euromillones","Martes y viernes"],["P","#b3261e","La Primitiva","Lunes, jueves y sábado"],["B","#d9a521","Bonoloto","De lunes a sábado"],["G","#145a42","El Gordo de la Primitiva","Domingos"],["ED","#6a3ea1","Eurodreams","Lunes y jueves"],["1X2","#c2571a","La Quiniela","Cada jornada de fútbol"],["★","#a67a0d","Sorteos extraordinarios","De Lotería Nacional durante el año"]];
-$("jgrid").innerHTML=JUEGOS.map(([i,c,t,d])=>'<a class="jg link-online" href="#ENLACE-REFERIDO-PENDIENTE"><span class="ico" style="background:'+c+'">'+i+'</span><b>'+t+'</b><span>'+d+'</span><em>Jugar online →</em></a>').join("");
+$("jgrid").innerHTML=JUEGOS.map(([i,c,t,d])=>'<a class="jg link-online" href="https://www.loteriasyapuestas.es/es" target="_blank" rel="noopener"><span class="ico" style="background:'+c+'">'+i+'</span><b>'+t+'</b><span>'+d+'</span><em>Jugar online →</em></a>').join("");
 
 /* --- Muro de premios --- */
 $("muro").innerHTML=MURO.map(([j,p,n,f])=>'<div class="cartel reveal"><small>'+j+'</small><div class="pr">'+p+'</div><div class="n'+(n.length>9?' largo':'')+'">'+n+'</div><div class="f">'+f+'</div></div>').join("");
@@ -746,7 +752,8 @@ $("muro").innerHTML=MURO.map(([j,p,n,f])=>'<div class="cartel reveal"><small>'+j
   tick();setInterval(tick,30000);const h=new Date();if((h.getMonth()===11&&h.getDate()===22)||(h.getMonth()===0&&h.getDate()===6))$("hoy").hidden=false})();
 
 /* --- Enlace online pendiente --- */
-document.querySelectorAll("#btn-online,.link-online").forEach(a=>a.addEventListener("click",e=>{if(a.getAttribute("href").startsWith("#")){e.preventDefault();toast("Enlace para jugar online pendiente de añadir")}}));
+const COD="32725";function copiaCod(){try{navigator.clipboard.writeText(COD)}catch(e){}toast("Código amigo "+COD+" copiado ✓")}
+document.querySelectorAll("#btn-online,.link-online,.copiar-cod").forEach(a=>a.addEventListener("click",copiaCod));
 
 /* --- Aparición al hacer scroll --- */
 const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target)}}),{threshold:.1});
