@@ -388,10 +388,6 @@ section{padding:64px 0}
 .caja-o.c .eyebrow{color:var(--verde2)}
 .caja-o.c p{font-weight:500;margin-bottom:18px}
 @media(min-width:860px){.online .grid{grid-template-columns:1.4fr 1fr}.caja-o{padding:42px 40px}}
-.codigo-o{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:16px 0 18px;padding:12px 16px;border:2px dashed #f3d27a;border-radius:14px}
-.codigo-o span{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;opacity:.85}
-.codigo-o b{font-family:Anton,sans-serif;font-size:2rem;letter-spacing:.08em;color:#f3d27a;line-height:1}
-.codigo-o .copiar-cod{margin-left:auto;background:#f3d27a;color:#0d3b2c;border:0;border-radius:999px;padding:8px 16px;font-weight:800;cursor:pointer}
 </style>
 <section class="online" id="online">
   <div class="wrap grid">
@@ -399,10 +395,9 @@ section{padding:64px 0}
       <svg class="palm" fill="#f3d27a"><use href="#palmera"/></svg>
       <div class="eyebrow">Desde casa</div>
       <h2>Juega online con La Palmera</h2>
-      <p>¿No puedes venir? Juega a la Lotería Nacional, Primitiva, Bonoloto, Euromillones o La Quiniela en la web oficial de Loterías y Apuestas del Estado. Al comprar, elige nuestra administración con nuestro código amigo y tus jugadas quedan vinculadas a La Palmera.</p>
-      <div class="codigo-o"><span>Nuestro código amigo</span><b>32725</b><button type="button" class="copiar-cod">Copiar</button></div>
-      <ul><li>Web oficial y segura de Loterías y Apuestas del Estado.</li><li>Mismos juegos y mismos precios que en el mostrador.</li><li>¿Tu familia vive fuera? Que jueguen desde casa con el código 32725.</li></ul>
-      <a class="btn btn-oro" href="https://www.loteriasyapuestas.es/es" target="_blank" id="btn-online" rel="noopener">Jugar online con nosotros</a>
+      <p>¿No puedes venir? Juega a la Lotería Nacional, Primitiva, Bonoloto, Euromillones o La Quiniela en la web oficial de Loterías y Apuestas del Estado. Entra en nuestra ficha oficial, pulsa <b>«Asociar a tu perfil de usuario»</b> una sola vez y todas tus jugadas online quedarán vinculadas a La Palmera.</p>
+      <ul><li>Web oficial y segura de Loterías y Apuestas del Estado.</li><li>Mismos juegos y mismos precios que en el mostrador.</li><li>¿Tu familia vive fuera? Que se asocien a La Palmera y jueguen desde casa.</li></ul>
+      <a class="btn btn-oro" href="https://www.loteriasyapuestas.es/es/punto-de-venta/red-comercial/32725" target="_blank" id="btn-online" rel="noopener">Jugar online con nosotros</a>
     </div>
     <div class="caja-o c reveal">
       <div class="eyebrow">Comparte la suerte</div>
@@ -428,7 +423,7 @@ section{padding:64px 0}
   <div class="wrap">
     <div class="eyebrow">Todo el año</div>
     <h2>Más juegos, más suerte</h2>
-    <p class="intro">Además de Navidad y el Niño, en el mostrador y online con nuestro enlace puedes jugar a todos los juegos de Loterías y Apuestas del Estado.</p>
+    <p class="intro">Además de Navidad y el Niño, puedes jugar a todos los juegos de Loterías y Apuestas del Estado en el mostrador o desde casa. Para jugar online con nosotros, <a href="https://www.loteriasyapuestas.es/es/punto-de-venta/red-comercial/32725" target="_blank" rel="noopener">asóciate a La Palmera en nuestra ficha oficial</a> (un clic, solo la primera vez).</p>
     <div class="jgrid" id="jgrid"></div>
   </div>
 </section>
@@ -719,8 +714,8 @@ pinta();
 document.querySelectorAll("[data-pack]").forEach(b=>b.onclick=()=>{anade({tipo:"pack",id:b.dataset.pack,cant:1});b.textContent="✓ En tu reserva"});
 
 /* --- Otros juegos --- */
-const JUEGOS=[["LN","#0d3b2c","Lotería Nacional","Sorteos de jueves y sábado"],["€","#1c3a8c","Euromillones","Martes y viernes"],["P","#b3261e","La Primitiva","Lunes, jueves y sábado"],["B","#d9a521","Bonoloto","De lunes a sábado"],["G","#145a42","El Gordo de la Primitiva","Domingos"],["ED","#6a3ea1","Eurodreams","Lunes y jueves"],["1X2","#c2571a","La Quiniela","Cada jornada de fútbol"],["★","#a67a0d","Sorteos extraordinarios","De Lotería Nacional durante el año"]];
-$("jgrid").innerHTML=JUEGOS.map(([i,c,t,d])=>'<a class="jg link-online" href="https://www.loteriasyapuestas.es/es" target="_blank" rel="noopener"><span class="ico" style="background:'+c+'">'+i+'</span><b>'+t+'</b><span>'+d+'</span><em>Jugar online →</em></a>').join("");
+const JUEGOS=[["LN","#0d3b2c","Lotería Nacional","Sorteos de jueves y sábado","https://www.loteriasyapuestas.es/es/loteria-nacional"],["€","#1c3a8c","Euromillones","Martes y viernes","https://www.loteriasyapuestas.es/es/euromillones"],["P","#b3261e","La Primitiva","Lunes, jueves y sábado","https://www.loteriasyapuestas.es/es/la-primitiva"],["B","#d9a521","Bonoloto","De lunes a sábado","https://www.loteriasyapuestas.es/es/bonoloto"],["G","#145a42","El Gordo de la Primitiva","Domingos","https://www.loteriasyapuestas.es/es/el-gordo"],["ED","#6a3ea1","Eurodreams","Lunes y jueves","https://www.loteriasyapuestas.es/es/eurodreams"],["1X2","#c2571a","La Quiniela","Cada jornada de fútbol","https://www.loteriasyapuestas.es/es/la-quiniela"],["★","#a67a0d","Sorteos extraordinarios","De Lotería Nacional durante el año","https://www.loteriasyapuestas.es/es/loteria-nacional"]];
+$("jgrid").innerHTML=JUEGOS.map(([i,c,t,d,u])=>'<a class="jg link-online" href="'+u+'" target="_blank" rel="noopener"><span class="ico" style="background:'+c+'">'+i+'</span><b>'+t+'</b><span>'+d+'</span><em>Jugar online →</em></a>').join("");
 
 /* --- Muro de premios --- */
 $("muro").innerHTML=MURO.map(([j,p,n,f])=>'<div class="cartel reveal"><small>'+j+'</small><div class="pr">'+p+'</div><div class="n'+(n.length>9?' largo':'')+'">'+n+'</div><div class="f">'+f+'</div></div>').join("");
@@ -752,8 +747,7 @@ $("muro").innerHTML=MURO.map(([j,p,n,f])=>'<div class="cartel reveal"><small>'+j
   tick();setInterval(tick,30000);const h=new Date();if((h.getMonth()===11&&h.getDate()===22)||(h.getMonth()===0&&h.getDate()===6))$("hoy").hidden=false})();
 
 /* --- Enlace online pendiente --- */
-const COD="32725";function copiaCod(){try{navigator.clipboard.writeText(COD)}catch(e){}toast("Código amigo "+COD+" copiado ✓")}
-document.querySelectorAll("#btn-online,.link-online,.copiar-cod").forEach(a=>a.addEventListener("click",copiaCod));
+
 
 /* --- Aparición al hacer scroll --- */
 const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target)}}),{threshold:.1});
