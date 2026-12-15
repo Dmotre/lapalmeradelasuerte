@@ -69,6 +69,7 @@ section{padding:64px 0}
 .asoc-pasos{margin:0;padding-left:1.2em;display:grid;gap:6px;font-size:.92rem;color:var(--gris)}
 .asoc .btn{justify-content:center;text-align:center}
 .asoc .btn[aria-disabled="true"]{opacity:.4;pointer-events:none;filter:grayscale(.6)}
+.link-asoc{background:none;border:0;padding:0;font:inherit;color:var(--verde);font-weight:700;text-decoration:underline;cursor:pointer}
 .asoc-ok{text-align:center;font-weight:800;color:var(--verde);margin:-4px 0}
 </style>
 <div class="edad asoc" id="asoc" hidden role="dialog" aria-modal="true" aria-labelledby="asoc-t">
@@ -413,7 +414,7 @@ section{padding:64px 0}
       <h2>Juega online con La Palmera</h2>
       <p>¿No puedes venir? Juega a la Lotería Nacional, Primitiva, Bonoloto, Euromillones o La Quiniela en la web oficial de Loterías y Apuestas del Estado. Entra en nuestra ficha oficial, pulsa <b>«Asociar a tu perfil de usuario»</b> una sola vez y todas tus jugadas online quedarán vinculadas a La Palmera.</p>
       <ul><li>Web oficial y segura de Loterías y Apuestas del Estado.</li><li>Mismos juegos y mismos precios que en el mostrador.</li><li>¿Tu familia vive fuera? Que se asocien a La Palmera y jueguen desde casa.</li></ul>
-      <a class="btn btn-oro" href="https://www.loteriasyapuestas.es/es/punto-de-venta/red-comercial/32725" target="_blank" id="btn-online" rel="noopener">Jugar online con nosotros</a>
+      <button type="button" class="btn btn-oro" id="btn-online">Jugar online con nosotros</button>
     </div>
     <div class="caja-o c reveal">
       <div class="eyebrow">Comparte la suerte</div>
@@ -428,7 +429,7 @@ section{padding:64px 0}
 <style>
 .juegos{padding-top:10px}
 .jgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
-.jg{background:#fff;border:1px solid var(--linea);border-radius:18px;padding:16px 14px;display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--tinta);transition:transform .15s}
+.jg{font:inherit;text-align:left;cursor:pointer;width:100%;background:#fff;border:1px solid var(--linea);border-radius:18px;padding:16px 14px;display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--tinta);transition:transform .15s}
 .jg:active{transform:scale(.98)}
 .jg .ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;color:#fff;font-family:Anton,sans-serif;font-size:1.05rem}
 .jg b{font-size:1rem;line-height:1.2}.jg span{font-size:.8rem;color:var(--gris)}
@@ -439,7 +440,7 @@ section{padding:64px 0}
   <div class="wrap">
     <div class="eyebrow">Todo el año</div>
     <h2>Más juegos, más suerte</h2>
-    <p class="intro">Además de Navidad y el Niño, puedes jugar a todos los juegos de Loterías y Apuestas del Estado en el mostrador o desde casa. Para jugar online con nosotros, <a href="https://www.loteriasyapuestas.es/es/punto-de-venta/red-comercial/32725" target="_blank" rel="noopener">asóciate a La Palmera en nuestra ficha oficial</a> (un clic, solo la primera vez).</p>
+    <p class="intro">Además de Navidad y el Niño, puedes jugar a todos los juegos de Loterías y Apuestas del Estado en el mostrador o desde casa. Para jugar online con nosotros, <button type="button" class="link-asoc" id="link-asoc">asóciate a La Palmera</button> (un clic, solo la primera vez).</p>
     <div class="jgrid" id="jgrid"></div>
   </div>
 </section>
@@ -731,7 +732,7 @@ document.querySelectorAll("[data-pack]").forEach(b=>b.onclick=()=>{anade({tipo:"
 
 /* --- Otros juegos --- */
 const JUEGOS=[["LN","#0d3b2c","Lotería Nacional","Sorteos de jueves y sábado","https://www.loteriasyapuestas.es/es/loteria-nacional"],["€","#1c3a8c","Euromillones","Martes y viernes","https://www.loteriasyapuestas.es/es/euromillones"],["P","#b3261e","La Primitiva","Lunes, jueves y sábado","https://www.loteriasyapuestas.es/es/la-primitiva"],["B","#d9a521","Bonoloto","De lunes a sábado","https://www.loteriasyapuestas.es/es/bonoloto"],["G","#145a42","El Gordo de la Primitiva","Domingos","https://www.loteriasyapuestas.es/es/el-gordo"],["ED","#6a3ea1","Eurodreams","Lunes y jueves","https://www.loteriasyapuestas.es/es/eurodreams"],["1X2","#c2571a","La Quiniela","Cada jornada de fútbol","https://www.loteriasyapuestas.es/es/la-quiniela"],["★","#a67a0d","Sorteos extraordinarios","De Lotería Nacional durante el año","https://www.loteriasyapuestas.es/es/loteria-nacional"]];
-$("jgrid").innerHTML=JUEGOS.map(([i,c,t,d,u])=>'<a class="jg link-online" href="'+u+'" target="_blank" rel="noopener"><span class="ico" style="background:'+c+'">'+i+'</span><b>'+t+'</b><span>'+d+'</span><em>Jugar online →</em></a>').join("");
+$("jgrid").innerHTML=JUEGOS.map(([i,c,t,d,u])=>'<button type="button" class="jg link-online" data-u="'+u+'"><span class="ico" style="background:'+c+'">'+i+'</span><b>'+t+'</b><span>'+d+'</span><em>Jugar online →</em></button>').join("");
 const FICHA="https://www.loteriasyapuestas.es/es/punto-de-venta/red-comercial/32725";
 function asociado(){try{return localStorage.getItem("palmera-asociado")==="1"}catch(e){return false}}
 function marcaAsoc(){try{localStorage.setItem("palmera-asociado","1")}catch(e){}$("asoc-2").removeAttribute("aria-disabled");$("asoc-ok").hidden=false}
@@ -741,8 +742,9 @@ $("asoc-ya").onclick=marcaAsoc;
 $("asoc-2").addEventListener("click",()=>{setTimeout(()=>{$("asoc").hidden=true},300)});
 $("asoc-x").onclick=()=>{$("asoc").hidden=true};
 $("asoc").addEventListener("click",e=>{if(e.target.id==="asoc")$("asoc").hidden=true});
-$("btn-online").addEventListener("click",e=>{e.preventDefault();abreAsoc("Loterías y Apuestas","https://www.loteriasyapuestas.es/es")});
-$("jgrid").addEventListener("click",e=>{const a=e.target.closest("a.jg");if(!a)return;e.preventDefault();abreAsoc(a.querySelector("b").textContent,a.href)});
+$("btn-online").addEventListener("click",()=>abreAsoc("Loterías y Apuestas","https://www.loteriasyapuestas.es/es"));
+$("link-asoc").addEventListener("click",()=>abreAsoc("Loterías y Apuestas","https://www.loteriasyapuestas.es/es"));
+$("jgrid").addEventListener("click",e=>{const a=e.target.closest(".jg");if(!a)return;abreAsoc(a.querySelector("b").textContent,a.dataset.u)});
 
 /* --- Muro de premios --- */
 $("muro").innerHTML=MURO.map(([j,p,n,f])=>'<div class="cartel reveal"><small>'+j+'</small><div class="pr">'+p+'</div><div class="n'+(n.length>9?' largo':'')+'">'+n+'</div><div class="f">'+f+'</div></div>').join("");
