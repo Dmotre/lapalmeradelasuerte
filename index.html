@@ -64,7 +64,23 @@ section{padding:64px 0}
 .edad .ed{width:64px;height:64px;border-radius:50%;border:3px solid var(--verde);display:grid;place-items:center;font:800 1.3rem Inter,sans-serif;color:var(--verde);margin:0 auto}
 .edad h2{font-size:1.9rem;margin:0}.edad p{color:var(--gris);font-size:.95rem}
 .edad .no{background:none;border:0;color:var(--gris);text-decoration:underline;font:600 .9rem Inter,sans-serif;cursor:pointer;min-height:44px}
+.asoc .c{position:relative;text-align:left;max-width:420px}.asoc h2{text-align:center;padding:0 18px}
+.asoc-x{position:absolute;top:10px;right:12px;width:40px;height:40px;border:0;border-radius:50%;background:#fff;font-size:1.5rem;cursor:pointer;color:var(--verde)}
+.asoc-pasos{margin:0;padding-left:1.2em;display:grid;gap:6px;font-size:.92rem;color:var(--gris)}
+.asoc .btn{justify-content:center;text-align:center}
+.asoc .btn[aria-disabled="true"]{opacity:.4;pointer-events:none;filter:grayscale(.6)}
+.asoc-ok{text-align:center;font-weight:800;color:var(--verde);margin:-4px 0}
 </style>
+<div class="edad asoc" id="asoc" hidden role="dialog" aria-modal="true" aria-labelledby="asoc-t">
+  <div class="c"><button class="asoc-x" id="asoc-x" aria-label="Cerrar">×</button>
+    <h2 id="asoc-t">Juega online con La Palmera</h2>
+    <p>Antes de jugar a <b id="asoc-j">tu juego</b>, asóciate a nuestra administración. Solo hay que hacerlo una vez.</p>
+    <ol class="asoc-pasos"><li>Pulsa el botón 1. Se abre nuestra ficha en la web oficial de Loterías y Apuestas del Estado.</li><li>Allí toca <b>«Asociar a tu perfil de usuario»</b> y entra con tu cuenta (si no tienes, regístrate).</li><li>Vuelve aquí y pulsa el botón 2.</li></ol>
+    <a class="btn btn-verde" id="asoc-1" href="https://www.loteriasyapuestas.es/es/punto-de-venta/red-comercial/32725" target="_blank" rel="noopener">1. Asociarme a La Palmera</a>
+    <p class="asoc-ok" id="asoc-ok" hidden>✓ Paso 1 hecho</p>
+    <a class="btn btn-oro" id="asoc-2" href="https://www.loteriasyapuestas.es/es" target="_blank" rel="noopener" aria-disabled="true">2. Jugar</a>
+    <button class="no" id="asoc-ya">Ya estoy asociado a La Palmera</button></div>
+</div>
 <div class="edad" id="edad" hidden role="dialog" aria-modal="true" aria-labelledby="edad-t">
   <div class="c"><div class="ed">+18</div><h2 id="edad-t">¿Eres mayor de edad?</h2><p id="edad-p">La venta de lotería y juegos de azar es solo para mayores de 18 años.</p>
     <button class="btn btn-verde" id="edad-si">Sí, soy mayor de 18 años</button><button class="no" id="edad-no">No, soy menor</button></div>
@@ -716,6 +732,17 @@ document.querySelectorAll("[data-pack]").forEach(b=>b.onclick=()=>{anade({tipo:"
 /* --- Otros juegos --- */
 const JUEGOS=[["LN","#0d3b2c","Lotería Nacional","Sorteos de jueves y sábado","https://www.loteriasyapuestas.es/es/loteria-nacional"],["€","#1c3a8c","Euromillones","Martes y viernes","https://www.loteriasyapuestas.es/es/euromillones"],["P","#b3261e","La Primitiva","Lunes, jueves y sábado","https://www.loteriasyapuestas.es/es/la-primitiva"],["B","#d9a521","Bonoloto","De lunes a sábado","https://www.loteriasyapuestas.es/es/bonoloto"],["G","#145a42","El Gordo de la Primitiva","Domingos","https://www.loteriasyapuestas.es/es/el-gordo"],["ED","#6a3ea1","Eurodreams","Lunes y jueves","https://www.loteriasyapuestas.es/es/eurodreams"],["1X2","#c2571a","La Quiniela","Cada jornada de fútbol","https://www.loteriasyapuestas.es/es/la-quiniela"],["★","#a67a0d","Sorteos extraordinarios","De Lotería Nacional durante el año","https://www.loteriasyapuestas.es/es/loteria-nacional"]];
 $("jgrid").innerHTML=JUEGOS.map(([i,c,t,d,u])=>'<a class="jg link-online" href="'+u+'" target="_blank" rel="noopener"><span class="ico" style="background:'+c+'">'+i+'</span><b>'+t+'</b><span>'+d+'</span><em>Jugar online →</em></a>').join("");
+const FICHA="https://www.loteriasyapuestas.es/es/punto-de-venta/red-comercial/32725";
+function asociado(){try{return localStorage.getItem("palmera-asociado")==="1"}catch(e){return false}}
+function marcaAsoc(){try{localStorage.setItem("palmera-asociado","1")}catch(e){}$("asoc-2").removeAttribute("aria-disabled");$("asoc-ok").hidden=false}
+function abreAsoc(nombre,url){$("asoc-j").textContent=nombre;const b=$("asoc-2");b.href=url;b.textContent="2. Jugar a "+nombre;if(asociado()){b.removeAttribute("aria-disabled");$("asoc-ok").hidden=false;$("asoc-ok").textContent="✓ Ya te asociaste a La Palmera"}else{b.setAttribute("aria-disabled","true");$("asoc-ok").hidden=true;$("asoc-ok").textContent="✓ Paso 1 hecho"}$("asoc").hidden=false}
+$("asoc-1").addEventListener("click",marcaAsoc);
+$("asoc-ya").onclick=marcaAsoc;
+$("asoc-2").addEventListener("click",()=>{setTimeout(()=>{$("asoc").hidden=true},300)});
+$("asoc-x").onclick=()=>{$("asoc").hidden=true};
+$("asoc").addEventListener("click",e=>{if(e.target.id==="asoc")$("asoc").hidden=true});
+$("btn-online").addEventListener("click",e=>{e.preventDefault();abreAsoc("Loterías y Apuestas","https://www.loteriasyapuestas.es/es")});
+$("jgrid").addEventListener("click",e=>{const a=e.target.closest("a.jg");if(!a)return;e.preventDefault();abreAsoc(a.querySelector("b").textContent,a.href)});
 
 /* --- Muro de premios --- */
 $("muro").innerHTML=MURO.map(([j,p,n,f])=>'<div class="cartel reveal"><small>'+j+'</small><div class="pr">'+p+'</div><div class="n'+(n.length>9?' largo':'')+'">'+n+'</div><div class="f">'+f+'</div></div>').join("");
